@@ -19,6 +19,21 @@ import smtplib
 # application's environment so Python can retrieve them through os
 load_dotenv()
 
+
+def create_email(sender, receiver, subject, body):
+    em = EmailMessage()
+    # EmailMessage implements special functionality that allows you to interact 
+    # with its email headers using dictionary-like syntax
+    em["From"] = sender
+    em["To"] = receiver
+    em["Subject"] = subject
+    # set_content method tells the object what the actual body of the email should 
+    # contain
+    em.set_content(body)
+
+    return em
+
+
 email_sender = os.getenv("EMAIL_SENDER")
 email_password = os.getenv("EMAIL_PASSWORD")
 
@@ -28,15 +43,7 @@ body = """
 Just saying hello from your Email Sender application :D
 """
 
-em = EmailMessage()
-# EmailMessage implements special functionality that allows you to interact 
-# with its email headers using dictionary-like syntax
-em["From"] = email_sender
-em["To"] = email_receiver
-em["Subject"] = subject
-# set_content method tells the object what the actual body of the email should 
-# contain
-em.set_content(body)
+em = create_email(email_sender, email_receiver, subject, body)
 
 # This creates a default SSL/TLS context. When your application connects to 
 # Gmail's mail server, you want that connection to be encrypted. This context 
