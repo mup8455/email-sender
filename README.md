@@ -1,10 +1,12 @@
 # Email Sender
 
-A simple Python application that sends emails through Gmail using Python's built-in SMTP functionality.
+A simple Python application that sends emails through Gmail using Python's built-in SMTP functionality and implicit TLS encryption.
 
 ## Description
 
-A practice project for learning Python development, email automation, and environment variable management.
+A practice project focused on learning Python development, email automation, SMTP communication, and environment variable management.
+
+The application uses separate functions to construct email messages and handle secure SMTP authentication and transmission.
 
 ## Requirements
 
